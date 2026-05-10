@@ -3,7 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sudhish | Personal Grid</title>
+  <title>Sudhish Konja | Personal Website</title>
+  <meta name="description" content="Personal website for Sudhish Konja: coding, chess, League of Legends, Modern College, blog, reviews, and world map.">
+  <meta name="theme-color" content="#050608">
+  <meta property="og:title" content="Sudhish Konja">
+  <meta property="og:description" content="Personal website and public wall for Sudhish Konja.">
+  <meta property="og:image" content="/assets/sudhish-logo.png">
+  <link rel="icon" href="assets/sudhish-logo.png">
+  <link rel="apple-touch-icon" href="assets/sudhish-logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
@@ -12,200 +19,282 @@
 <body>
   <div class="cursor-dot" aria-hidden="true"></div>
   <div class="cursor-ring" aria-hidden="true"></div>
-  <canvas id="speed-canvas" aria-hidden="true"></canvas>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="grid-field" aria-hidden="true"></div>
 
-  <header class="site-header" data-reveal>
-    <a class="brand magnetic" href="#top" aria-label="Home">
-      <span class="brand-mark">S</span>
-      <span>Sudhish.exe</span>
-    </a>
-    <nav aria-label="Primary navigation">
-      <a class="magnetic" href="#story">Story</a>
-      <a class="magnetic" href="#grid">Grid</a>
-      <a class="magnetic" href="#blog">Blog</a>
-      <a class="magnetic nav-button" href="#contact">Contact</a>
+  <header class="site-header">
+    <button class="brand magnetic" id="logoUnlock" type="button" aria-label="Click logo four times to open me mode">
+      <span class="brand-mark">
+        <img src="assets/sudhish-logo.png" alt="Sudhish logo">
+      </span>
+      <span>Sudhish</span>
+    </button>
+    <nav class="top-nav" aria-label="Primary navigation">
+      <a href="#display">Wall</a>
+      <a href="#story">Story</a>
+      <a href="#craft">Craft</a>
+      <a href="#world">World</a>
+      <a href="#terminal">Blog</a>
+      <a href="#contact">Contact</a>
     </nav>
+    <span class="mode-pill" id="modePill">Public</span>
+    <button class="theme-toggle magnetic" type="button" aria-label="Toggle light mode">
+      <span class="sun"></span>
+      <span class="moon"></span>
+    </button>
   </header>
 
-  <main id="top">
-    <section class="hero">
+  <main id="home">
+    <section class="hero section-shell">
       <div class="hero-copy" data-reveal>
-        <p class="kicker">Modern College 2019-2026 / Head Boy 2026</p>
-        <h1>
-          SUDHISH
-          <span>BUILDS</span>
-          <span>THINKS</span>
-          <span>LEADS</span>
-        </h1>
-        <p class="hero-text">
-          A personal home for code, chess ideas, League of Legends energy, school memories,
-          and the notes I keep adding as I learn out loud.
-        </p>
+        <p class="eyebrow">Modern College 2019-2026 / Head Boy 2026</p>
+        <h1>Sudhish Konja</h1>
+        <p class="hero-lede">A personal operating system for code, leadership, chess ideas, ranked queue thoughts, and the people who keep the whole thing alive.</p>
         <div class="hero-actions">
-          <a class="primary-action magnetic" href="#blog">Open terminal blog</a>
-          <a class="secondary-action magnetic" href="#story">View timeline</a>
+          <a class="button primary magnetic" href="#display">View public wall</a>
+          <a class="button ghost magnetic" href="#terminal">Open terminal blog</a>
+        </div>
+        <div class="social-row" aria-label="Social links">
+          <a class="social-button magnetic instagram" href="https://www.instagram.com/le.sudis/" target="_blank" rel="noreferrer" aria-label="Instagram @le.sudis">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1.2"></circle></svg>
+            <span>@le.sudis</span>
+          </a>
+          <button class="social-button magnetic discord" type="button" data-copy="@lesudis" aria-label="Copy Discord @lesudis">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 18.2c-1.2-.4-2.3-1-3.2-1.8.2-4.3 1.4-7.4 3.6-9.6 1.2-.4 2.4-.6 3.6-.7l.4.8c.3 0 .6 0 .9 0l.4-.8c1.2.1 2.4.3 3.6.7 2.2 2.2 3.4 5.3 3.6 9.6-.9.8-2 1.4-3.2 1.8l-.8-1.2c.5-.2 1-.5 1.5-.8-1.6.8-3.5 1.2-5.2 1.2s-3.6-.4-5.2-1.2c.5.3 1 .6 1.5.8l-.9 1.2Z"></path><circle cx="9.2" cy="12" r="1"></circle><circle cx="14.8" cy="12" r="1"></circle></svg>
+            <span>@lesudis</span>
+          </button>
+          <a class="social-button magnetic github" href="https://github.com/SudhishKoonja" target="_blank" rel="noreferrer" aria-label="GitHub SudhishKoonja">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8a9.2 9.2 0 0 0-2.9 17.9c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.2-3.4-1.2-.5-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 0 1.6 1.1 1.6 1.1.9 1.6 2.4 1.1 2.9.9.1-.7.4-1.1.7-1.4-2.3-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7c-.1-.3-.4-1.3.1-2.7 0 0 .9-.3 2.8 1a9.7 9.7 0 0 1 5.1 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7a3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.7-4.6 5 .4.3.8 1 .8 2v2.4c0 .3.2.6.7.5A9.2 9.2 0 0 0 12 2.8Z"></path></svg>
+            <span>GitHub</span>
+          </a>
         </div>
       </div>
-
       <div class="hero-stage" data-reveal>
-        <div class="track-card tilt-card" data-tilt>
-          <div class="track-top">
-            <span>PERSONAL SITE</span>
-            <span>2026</span>
-          </div>
-          <div class="helmet-visual" aria-label="Abstract visual made of code, chess, and gaming motifs">
-            <div class="visor"></div>
-            <div class="pixel-grid"></div>
-            <div class="orbit orbit-one"></div>
-            <div class="orbit orbit-two"></div>
-            <span class="piece king">K</span>
-            <span class="piece code">&lt;/&gt;</span>
-            <span class="piece lane">MID</span>
-          </div>
-          <div class="track-bottom">
-            <strong>Focus mode</strong>
-            <span>coding / chess / league</span>
+        <div class="orbit-card identity-card">
+          <span>Current status</span>
+          <strong>Building the next version</strong>
+        </div>
+        <div class="hero-sphere" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <div class="ticker-card">
+          <div class="ticker-track">
+            <span>CODE</span><span>CHESS</span><span>LEAGUE</span><span>MODERN COLLEGE</span><span>HEAD BOY</span><span>CODE</span><span>CHESS</span><span>LEAGUE</span>
           </div>
         </div>
-        <div class="floating-stat stat-one">
-          <span>07</span>
-          <small>years at Modern College</small>
-        </div>
-        <div class="floating-stat stat-two">
-          <span>HB</span>
-          <small>Head Boy 2026</small>
-        </div>
+      </div>
+      <div class="scroll-cue" aria-hidden="true">
+        <span>Scroll</span>
+        <i></i>
       </div>
     </section>
 
-    <div class="ticker" aria-hidden="true">
-      <div>
-        <span>code</span><span>strategy</span><span>discipline</span><span>curiosity</span><span>ranked mindset</span><span>modern college</span>
-        <span>code</span><span>strategy</span><span>discipline</span><span>curiosity</span><span>ranked mindset</span><span>modern college</span>
-      </div>
-    </div>
-
-    <section id="story" class="story-section">
+    <section id="display" class="display-wall section-shell">
+      <div class="section-kicker" data-reveal>Public / Wall Display</div>
       <div class="section-heading" data-reveal>
-        <p class="kicker">message from sudhish</p>
-        <h2>It matters where you start. It matters more how you keep moving.</h2>
+        <h2>Live wall of people and years.</h2>
+        <p>This is the default public version: a clean display of year reviews and people close to me. The editor unlocks only from the logo.</p>
       </div>
-      <div class="story-grid">
-        <article class="story-panel large-panel" data-reveal>
-          <span class="panel-number">2019</span>
-          <h3>Modern College begins</h3>
-          <p>
-            Started a seven-year run at Modern College, collecting memories, pressure,
-            friendships, lessons, and the kind of discipline that does not announce itself.
-          </p>
-        </article>
-        <article class="story-panel photo-panel tilt-card" data-tilt data-reveal>
-          <div class="poster poster-school">
-            <span>MC</span>
-            <p>2019 - 2026</p>
-          </div>
-        </article>
-        <article class="story-panel" data-reveal>
-          <span class="panel-number">2026</span>
-          <h3>Head Boy</h3>
-          <p>
-            A leadership year built around presence, responsibility, and staying calm when
-            everybody is looking for direction.
-          </p>
-        </article>
-        <article class="story-panel quote-panel" data-reveal>
-          <p>
-            “Think like a chess player, ship like a coder, queue like someone who still
-            believes the next game is winnable.”
-          </p>
-        </article>
+      <div class="wall-stage" data-reveal>
+        <div class="wall-ribbon">
+          <span>PUBLIC DISPLAY</span><span>YEAR REVIEWS</span><span>CLOSE PEOPLE</span><span>SUDHISH KONJA</span><span>PUBLIC DISPLAY</span><span>YEAR REVIEWS</span>
+        </div>
+        <div class="display-grid" id="wallDisplay" aria-live="polite"></div>
+      </div>
+      <div class="editor-notice editor-only" data-reveal>
+        <strong>Me mode unlocked.</strong>
+        <span>You can now add people, write blog entries, and update the year review wall.</span>
+      </div>
+      <div class="sync-status" id="syncStatus" aria-live="polite"></div>
+    </section>
+
+    <section id="story" class="story section-shell">
+      <div class="section-kicker" data-reveal>01 / Story</div>
+      <div class="split-layout">
+        <div data-reveal>
+          <h2>Not only Head Boy. A full timeline.</h2>
+          <p>Modern College shaped the discipline, friendships, competition, pressure, and the quiet confidence. Head Boy in 2026 is a chapter, not the whole book.</p>
+        </div>
+        <div class="timeline" data-reveal>
+          <article>
+            <span>2019</span>
+            <h3>Started at Modern College</h3>
+            <p>New rooms, new standards, and a long runway for becoming sharper.</p>
+          </article>
+          <article>
+            <span>2023-2025</span>
+            <h3>Builder years</h3>
+            <p>Coding projects, chess patterns, League strategy, and learning how to lead without making noise about it.</p>
+          </article>
+          <article>
+            <span>2026</span>
+            <h3>Head Boy</h3>
+            <p>Representing people well, staying composed, and turning responsibility into momentum.</p>
+          </article>
+        </div>
       </div>
     </section>
 
-    <section id="grid" class="grid-section">
-      <div class="split-title" data-reveal>
-        <h2>ON SCREEN</h2>
-        <h2>OFF SCREEN</h2>
+    <section id="craft" class="craft section-shell">
+      <div class="section-kicker" data-reveal>02 / Interests</div>
+      <div class="section-heading" data-reveal>
+        <h2>Things I keep returning to.</h2>
+        <p>Four lanes, one personality: logic, pressure, tactics, and a little bit of chaos handled calmly.</p>
       </div>
       <div class="interest-grid">
-        <article class="interest-card tilt-card" data-tilt data-reveal>
-          <span class="interest-tag">01 / build</span>
+        <article class="interest-card magnetic" data-reveal>
+          <span>01</span>
           <h3>Coding</h3>
-          <p>Turning vague ideas into systems, interfaces, experiments, and tools that feel alive.</p>
-          <div class="mini-terminal">
-            <span>$ npm run idea</span>
-            <span>compiled with curiosity</span>
-          </div>
+          <p>Turning small ideas into systems that actually move.</p>
         </article>
-        <article class="interest-card chess-card tilt-card" data-tilt data-reveal>
-          <span class="interest-tag">02 / calculate</span>
+        <article class="interest-card magnetic" data-reveal>
+          <span>02</span>
           <h3>Chess</h3>
-          <p>Pattern recognition, patience, clean tactics, and knowing when one quiet move changes everything.</p>
-          <div class="chess-board" aria-hidden="true">
-            <span></span><span></span><span></span><span></span>
-            <span></span><span></span><span></span><span></span>
-            <span></span><span></span><span></span><span></span>
-            <span></span><span></span><span></span><span></span>
-          </div>
+          <p>Calculation, patience, traps, and the satisfaction of one clean tactic.</p>
         </article>
-        <article class="interest-card league-card tilt-card" data-tilt data-reveal>
-          <span class="interest-tag">03 / queue</span>
+        <article class="interest-card magnetic" data-reveal>
+          <span>03</span>
           <h3>League of Legends</h3>
-          <p>Map awareness, timing windows, clutch decisions, and the beautiful chaos of the Rift.</p>
-          <div class="lane-map" aria-hidden="true">
-            <span></span><span></span><span></span>
-          </div>
+          <p>Macro, mechanics, tilt resistance, and knowing when the fight is actually good.</p>
+        </article>
+        <article class="interest-card magnetic" data-reveal>
+          <span>04</span>
+          <h3>Leadership</h3>
+          <p>Listening first, deciding clearly, and making people feel represented.</p>
         </article>
       </div>
     </section>
 
-    <section class="stats-section" data-reveal>
-      <div class="stat-block">
-        <span data-count="7">0</span>
-        <p>years at Modern College</p>
-      </div>
-      <div class="stat-block">
-        <span data-count="2026">0</span>
-        <p>head boy year</p>
-      </div>
-      <div class="stat-block">
-        <span data-count="64">0</span>
-        <p>squares to calculate</p>
-      </div>
-      <div class="stat-block">
-        <span data-count="100">0</span>
-        <p>ideas still loading</p>
+    <section class="visual-board section-shell">
+      <div class="section-kicker" data-reveal>03 / Visual System</div>
+      <div class="visual-layout" data-reveal>
+        <div class="logo-poster">
+          <img src="assets/sudhish-logo.png" alt="Sudhish Konja logo mark">
+        </div>
+        <div class="image-tile code-tile">
+          <span>Code</span>
+        </div>
+        <div class="image-tile chess-tile">
+          <span>Chess</span>
+        </div>
+        <div class="image-tile league-tile">
+          <span>League</span>
+        </div>
       </div>
     </section>
 
-    <section id="blog" class="blog-section">
-      <div class="section-heading" data-reveal>
-        <p class="kicker">terminal blog</p>
-        <h2>Keep adding thoughts from one command line.</h2>
-      </div>
-      <div class="terminal-shell" data-reveal>
-        <div class="terminal-bar">
-          <div class="window-controls" aria-hidden="true"><span></span><span></span><span></span></div>
-          <p>~/sudhish/blog</p>
-          <button class="magnetic" id="export-posts" type="button">export</button>
+    <section id="world" class="world section-shell">
+      <div class="section-kicker" data-reveal>04 / World</div>
+      <div class="world-layout">
+        <div data-reveal>
+          <h2>Where I am, mapped as signal.</h2>
+          <p>Select a country to highlight it on the globe. Mauritius is the current home marker.</p>
+          <label class="select-label" for="countrySelect">Country signal</label>
+          <select id="countrySelect">
+            <option value="Mauritius" selected>Mauritius</option>
+            <option value="India">India</option>
+            <option value="United Kingdom">United Kingdom</option>
+            <option value="France">France</option>
+            <option value="Japan">Japan</option>
+            <option value="United States">United States</option>
+            <option value="South Korea">South Korea</option>
+          </select>
+          <div class="world-readout">
+            <span id="countryName">Mauritius</span>
+            <strong id="countryCoords">20.2 S / 57.5 E</strong>
+          </div>
         </div>
-        <div class="terminal-output" id="terminal-output" aria-live="polite"></div>
-        <form class="terminal-input-line" id="blog-form">
-          <label for="blog-command">sudhish@site:~$</label>
-          <input id="blog-command" autocomplete="off" spellcheck="false" placeholder='try: new First post | Today I learned...' />
-          <button class="magnetic" type="submit">run</button>
+        <div class="globe-panel" data-reveal>
+          <canvas id="globeCanvas" width="680" height="680" aria-label="Animated globe"></canvas>
+          <div class="globe-hud">
+            <span>Live Location Marker</span>
+            <strong id="globeLabel">Mauritius</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="terminal" class="terminal-section section-shell">
+      <div class="section-kicker" data-reveal>05 / Blog</div>
+      <div class="section-heading" data-reveal>
+        <h2>Terminal log.</h2>
+        <p>Public visitors can read the log. In me mode, write notes like commands and save them as posts.</p>
+      </div>
+      <div class="terminal-window" data-reveal>
+        <div class="terminal-bar">
+          <span></span><span></span><span></span>
+          <strong>sudhish@personal-site</strong>
+        </div>
+        <div class="terminal-output" id="terminalOutput" aria-live="polite"></div>
+        <form class="terminal-input editor-only" id="blogForm">
+          <span>$</span>
+          <input id="blogInput" type="text" autocomplete="off" placeholder="write: today I learned that...">
+          <button class="magnetic" type="submit">Post</button>
         </form>
       </div>
     </section>
 
-    <section id="contact" class="contact-section" data-reveal>
-      <div>
-        <p class="kicker">always building</p>
-        <h2>Bring the idea. I’ll bring the focus.</h2>
+    <section id="wall" class="wall section-shell">
+      <div class="section-kicker" data-reveal>06 / Review Wall</div>
+      <div class="wall-layout">
+        <div data-reveal>
+          <h2>Year reviews, rated honestly.</h2>
+          <p>Public visitors can read the wall. In me mode, you can add a year, score different parts of it out of 10, and keep the archive alive.</p>
+        </div>
+        <form class="review-form editor-only" id="reviewForm" data-reveal>
+          <input id="reviewYear" type="number" min="2019" max="2100" placeholder="Year" required>
+          <input id="growthScore" type="number" min="0" max="10" placeholder="Growth /10" required>
+          <input id="joyScore" type="number" min="0" max="10" placeholder="Joy /10" required>
+          <input id="focusScore" type="number" min="0" max="10" placeholder="Focus /10" required>
+          <textarea id="reviewNote" placeholder="Short review" required></textarea>
+          <button class="button primary magnetic" type="submit">Add review</button>
+        </form>
       </div>
-      <a class="primary-action magnetic" href="mailto:hello@example.com">hello@example.com</a>
+      <div class="review-grid" id="reviewGrid" data-reveal></div>
+    </section>
+
+    <section id="people" class="people section-shell">
+      <div class="section-kicker" data-reveal>07 / Close People</div>
+      <div class="people-layout">
+        <div data-reveal>
+          <h2>People close to me.</h2>
+          <p>A professional public wall for names and small notes. The add controls appear only in me mode.</p>
+        </div>
+        <form class="people-form editor-only" id="peopleForm" data-reveal>
+          <input id="personName" type="text" placeholder="Name" required>
+          <input id="personRole" type="text" placeholder="Friend, family, mentor..." required>
+          <textarea id="personNote" placeholder="Why they matter" required></textarea>
+          <button class="button ghost magnetic" type="submit">Add person</button>
+        </form>
+      </div>
+      <div class="people-grid" id="peopleGrid" data-reveal></div>
+    </section>
+
+    <section id="contact" class="contact section-shell">
+      <div class="contact-panel" data-reveal>
+        <div>
+          <div class="section-kicker">08 / Contact</div>
+          <h2>Send something worth reading.</h2>
+          <p>The form opens an email to <a href="mailto:sudhishkonja@gmail.com">sudhishkonja@gmail.com</a>.</p>
+        </div>
+        <form id="contactForm" class="contact-form">
+          <input id="contactName" type="text" placeholder="Your name" required>
+          <input id="contactEmail" type="email" placeholder="Your email" required>
+          <textarea id="contactMessage" placeholder="Message" required></textarea>
+          <button class="button primary magnetic" type="submit">Email me</button>
+        </form>
+      </div>
     </section>
   </main>
+
+  <footer class="footer section-shell">
+    <p>Sudhish Konja / Personal Website</p>
+    <div class="footer-links">
+      <a href="https://www.instagram.com/le.sudis/" target="_blank" rel="noreferrer">Instagram</a>
+      <button type="button" data-copy="@lesudis">Discord @lesudis</button>
+      <a href="https://github.com/SudhishKoonja" target="_blank" rel="noreferrer">GitHub</a>
+    </div>
+  </footer>
 
   <script src="script.js"></script>
 </body>
